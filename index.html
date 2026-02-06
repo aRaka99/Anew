@@ -3,26 +3,49 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Love</title>
+    <title>💝 Will You Be My Valentine? 💝</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="container">
-      <h1>Will you be my Valentine?</h1>
-      <img src="" alt="you and me" />
+    <!-- Floating hearts background -->
+    <div class="hearts-container">
+      <div class="heart"></div>
+      <div class="heart"></div>
+      <div class="heart"></div>
+      <div class="heart"></div>
+      <div class="heart"></div>
+    </div>
+
+    <main class="main-wrapper">
+      <div class="container">
+        <div class="card-header">
+          <h1 class="title">Will you be my Valentine?</h1>
+          <p class="subtitle">Let's make this day special together ✨</p>
+        </div>
+
+        <div class="image-wrapper">
+          <img src="./one.png" alt="you and me" class="card-image" />
+        </div>
+      </div>
+
       <div class="btn">
         <input class="btn-yes" type="button" value="YES" />
         <input class="btn-no" type="button" value="NO" />
       </div>
-    </div>
+    </main>
+
     <div class="modal" id="successModal" aria-hidden="true">
       <div class="modal-content">
         <button class="modal-close" aria-label="Close">×</button>
-        <h2>Yay! Thank you!</h2>
-        <p>You're my Valentine 💖</p>
+        <div class="modal-header">
+          <h2>🎉 Yay! 🎉</h2>
+          <p class="modal-text">You're my Valentine 💖</p>
+        </div>
         <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExNmRmaHQ5YmxnM2I3aTA4c2ZxM3ZmdGgwZnp4aXA5ODkzbnBieTFreiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Hrr61bxjYDlh3DBxuX/giphy.gif" alt="hearts gif" />
+        <p class="modal-footer">Can't wait to celebrate with you! 💕</p>
       </div>
     </div>
+
     <script src="script.js"></script>
   </body>
 </html>

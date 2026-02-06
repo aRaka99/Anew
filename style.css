@@ -1,78 +1,370 @@
-*{
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600;700&display=swap');
+
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-body{
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffd4e5 0%, #ff6b9d 50%, #c06c84 100%);
+    position: relative;
+}
+
+/* Floating Hearts Background */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0;
+    animation: float 4s infinite ease-in;
+}
+
+.heart::before {
+    content: '❤️';
+}
+
+.heart:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.heart:nth-child(2) {
+    left: 30%;
+    animation-delay: 1s;
+    font-size: 1.5rem;
+}
+
+.heart:nth-child(3) {
+    left: 50%;
+    animation-delay: 0.5s;
+}
+
+.heart:nth-child(4) {
+    left: 70%;
+    animation-delay: 1.5s;
+    font-size: 1.3rem;
+}
+
+.heart:nth-child(5) {
+    left: 90%;
+    animation-delay: 0.8s;
+}
+
+@keyframes float {
+    0% {
+        bottom: -50px;
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        bottom: 100vh;
+        opacity: 0;
+    }
+}
+
+/* Main Layout */
+.main-wrapper {
     height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: #ffb6c1;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+    gap: 20px;
 }
-.container{
-    width: 400px;
-    height: 400px;
-    background-color: #fff;
-    border-radius: 25%;
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    background: linear-gradient(135deg, #ffffff 0%, #ffe0ec 100%);
+    border-radius: 40px;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    box-shadow: 0 20px 60px rgba(255, 107, 157, 0.4);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    animation: slideIn 0.8s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-header {
+    text-align: center;
+    animation: fadeIn 1s ease-out 0.2s both;
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: #c06c84;
+    margin-bottom: 10px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #ff6b9d;
+    font-weight: 500;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.image-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.card-image {
+    width: 220px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(192, 108, 132, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.card-image:hover {
+    transform: scale(1.05);
+}
+
+.btn {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    height: 80px;
+    gap: 15px;
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-direction: column;
-    position: relative;
+    padding: 0 40px;
+    margin-top: 20px;
 }
-.btn{
-    position: relative;
-    width: 100%;
-    height: 120px;
-}
-.btn input{
-    position: absolute;
-    padding: 12px 20px;
+
+.btn input {
+    padding: 14px 32px;
     font-weight: 700;
+    font-size: 1.1rem;
     border: none;
-    border-radius: 8px;
+    border-radius: 12px;
     cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 0.5px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
 }
-.btn-yes{
-    background: #ff6b81;
+
+.btn-yes {
+    background: linear-gradient(135deg, #ff6b9d 0%, #e84c6f 100%);
     color: #fff;
+    min-width: 120px;
+    box-shadow: 0 10px 25px rgba(255, 107, 157, 0.3);
+    left: 40px;
 }
-.btn-no{
-    background: #7f8c8d;
+
+.btn-yes:hover {
+    transform: translateY(calc(-50% - 3px));
+    box-shadow: 0 15px 35px rgba(255, 107, 157, 0.4);
+}
+
+.btn-yes:active {
+    transform: translateY(calc(-50% - 1px));
+}
+
+.btn-no {
+    background: linear-gradient(135deg, #999999 0%, #777777 100%);
     color: #fff;
+    min-width: 120px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    right: 40px;
+}
+
+.btn-no:hover {
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .container {
+        padding: 40px 30px;
+        gap: 25px;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 0.9rem;
+    }
+
+    .card-image {
+        width: 180px;
+        height: 240px;
+    }
+
+    .btn {
+        width: calc(100vw - 20px);
+        height: 70px;
+        padding: 0 20px;
+        gap: 12px;
+    }
+
+    .btn input {
+        padding: 12px 20px;
+        font-size: 1rem;
+        min-width: 0;
+    }
+
+    .btn-yes {
+        left: 20px;
+    }
+
+    .btn-no {
+        right: 20px;
+    }
 }
 
 /* Modal styles */
-.modal{
-    position: absolute;
+.modal {
+    position: fixed;
     inset: 0;
     display: none;
     align-items: center;
     justify-content: center;
-    background: rgba(0,0,0,0.45);
-    z-index: 50;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 100;
+    animation: fadeIn 0.3s ease;
 }
-.modal-content{
-    background: #fff;
-    padding: 20px 24px;
-    border-radius: 12px;
+
+.modal-content {
+    background: linear-gradient(135deg, #ffffff 0%, #ffe0ec 100%);
+    padding: 40px 30px;
+    border-radius: 30px;
     text-align: center;
-    max-width: 320px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 25px 50px rgba(192, 108, 132, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
 }
-.modal-content img{
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #c06c84;
+    margin-bottom: 10px;
+    animation: bounce 0.6s ease-out;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.modal-text {
+    font-size: 1.2rem;
+    color: #ff6b9d;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.modal-content img {
     width: 100%;
     height: auto;
-    margin-top: 12px;
-    border-radius: 8px;
+    margin: 20px 0;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(192, 108, 132, 0.2);
 }
-.modal-close{
+
+.modal-footer {
+    font-size: 1rem;
+    color: #c06c84;
+    font-weight: 500;
+    margin-top: 15px;
+}
+
+.modal-close {
     position: absolute;
-    right: 12px;
-    top: 12px;
-    background: transparent;
+    right: 15px;
+    top: 15px;
+    background: rgba(255, 107, 157, 0.2);
     border: none;
-    font-size: 20px;
+    font-size: 28px;
     cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: #c06c84;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
+
+.modal-close:hover {
+    background: rgba(255, 107, 157, 0.3);
+    transform: rotate(90deg);
+}
+
+
